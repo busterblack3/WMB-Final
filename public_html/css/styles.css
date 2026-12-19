@@ -138,7 +138,7 @@ html {
 .scroll-section {
   padding: 60px 0 80px 0;
   box-sizing: border-box;
-  scroll-margin-top: 30px; /* positions divider behind sticky header, content visible below */
+  scroll-margin-top: 72px; /* keep section titles clear of the sticky header */
 }
 
 /* Hero section: no padding, full viewport */
@@ -1332,6 +1332,7 @@ section.contact-page {
   font-family: 'Courier New', monospace;
   box-shadow: 0 2px 8px rgba(0,0,0,0.45);
   user-select: none;
+  padding: 0;
 }
 .map-marker:hover { background: rgba(100,50,20,0.95); transform: scale(1.25); box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
 .map-marker.active { background: #8b4513; transform: scale(1.18); border-color: white; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
@@ -1395,5 +1396,684 @@ section.contact-page {
 @media (max-width: 768px) {
   .airbnb-page .box {
     width: 90%;
+  }
+}
+
+/* =====================================================================
+   SHARED PAPER / INK MOCKUP STYLES
+   ===================================================================== */
+
+.section-kicker {
+  max-width: 640px;
+  margin: 12px auto 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5a4638;
+}
+
+.paper-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ink-btn,
+.filter-tab {
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ink-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: transparent;
+  color: #2c1810;
+  border: 1px solid rgba(44, 24, 16, 0.45);
+  font-size: 12px;
+}
+
+.ink-btn:hover,
+.ink-btn:focus-visible {
+  background: #2c1810;
+  color: #f6f0e4;
+  outline: none;
+}
+
+.dropdown-content {
+  width: 250px;
+}
+
+/* =====================================================================
+   INTERACTIVE PROPERTY MAP
+   ===================================================================== */
+
+.property-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  align-items: start;
+}
+
+.property-map-canvas {
+  position: relative;
+  background:
+    radial-gradient(rgba(90, 70, 40, 0.05) 0.6px, transparent 0.7px),
+    #f3eee3;
+  background-size: 7px 7px, auto;
+  border: 1px solid rgba(44, 24, 16, 0.16);
+  padding: 0;
+  overflow: visible;
+}
+
+.property-map-canvas .property-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: fill;
+}
+
+.map-hotspot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 240, 228, 0.9);
+  background: rgba(44, 24, 16, 0.82);
+  color: #f6f0e4;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.map-hotspot:hover,
+.map-hotspot:focus-visible,
+.map-hotspot.is-active,
+.legend-item.is-active {
+  background: #8b4513;
+  outline: 2px solid #2c1810;
+  outline-offset: 2px;
+}
+
+.property-map-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 901px) {
+  .property-map-side {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.property-map-legend,
+.map-detail-card,
+.history-card,
+.guide-card,
+.residency-form,
+.showcase-card {
+  background:
+    radial-gradient(rgba(90, 70, 40, 0.045) 0.6px, transparent 0.7px),
+    #f7f1e6;
+  background-size: 7px 7px, auto;
+  border: 1px solid rgba(44, 24, 16, 0.16);
+}
+
+.property-map-legend {
+  padding: 18px 16px 14px;
+}
+
+.legend-heading {
+  margin: 0 0 12px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2c1810;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 7px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(44, 24, 16, 0.1);
+  background: transparent;
+  color: #2c1810;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.legend-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(44, 24, 16, 0.4);
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.legend-item:hover,
+.legend-item:focus-visible {
+  background: rgba(139, 69, 19, 0.08);
+  outline: none;
+}
+
+.map-detail-card {
+  position: relative;
+  padding: 22px 18px 18px;
+}
+
+.map-detail-card[hidden] {
+  display: none;
+}
+
+.map-detail-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6a5648;
+}
+
+.map-detail-number {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 36px;
+  color: rgba(44, 24, 16, 0.14);
+  line-height: 1;
+}
+
+.map-detail-card h3,
+.history-card h3,
+.guide-card h3,
+.residency-spaces h3,
+.residency-showcase h3,
+.residency-form h3 {
+  margin: 4px 0 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2c1810;
+}
+
+.map-detail-drawing {
+  display: block;
+  width: 72%;
+  max-height: 140px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.map-detail-rule {
+  width: 42px;
+  height: 1px;
+  margin: 14px 0;
+  background: rgba(44, 24, 16, 0.22);
+}
+
+.map-detail-desc,
+.history-card p,
+.guide-card p,
+.residency-lead,
+.residency-spaces p,
+.showcase-card span {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4a3728;
+}
+
+.map-detail-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.map-detail-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.property-map-actions {
+  text-align: center;
+  margin: 28px 0 10px;
+}
+
+.map-modal-legend {
+  position: absolute;
+  left: 52px;
+  right: 12px;
+  top: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 380px);
+}
+
+.map-modal-legend button {
+  border: 1px solid rgba(44, 24, 16, 0.28);
+  background: rgba(247, 241, 230, 0.92);
+  color: #2c1810;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   HISTORY TIMELINE
+   ===================================================================== */
+
+.history-section,
+.guide-section,
+.residency-section {
+  background:
+    radial-gradient(rgba(90, 70, 40, 0.04) 0.7px, transparent 0.8px),
+    #f4efe4;
+  background-size: 8px 8px, auto;
+}
+
+.history-timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 28px;
+  border-left: 1px solid rgba(44, 24, 16, 0.22);
+}
+
+.history-item {
+  position: relative;
+  margin: 0 0 28px;
+}
+
+.history-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f4efe4;
+  border: 1px solid #2c1810;
+}
+
+.history-year {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8b4513;
+  margin-bottom: 8px;
+}
+
+.history-card {
+  padding: 20px 20px 18px;
+}
+
+.history-drawing {
+  display: block;
+  width: min(280px, 80%);
+  margin: 0 auto 12px;
+}
+
+.history-drawings {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.history-drawings .history-drawing {
+  width: min(220px, 42%);
+  margin: 0;
+}
+
+.history-photo {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  margin-top: 14px;
+}
+
+.history-map {
+  object-fit: contain;
+  background: transparent;
+  max-height: 320px;
+  mix-blend-mode: multiply;
+}
+
+/* =====================================================================
+   LOCAL GUIDE
+   ===================================================================== */
+
+.guide-filters,
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+
+.filter-tab {
+  padding: 8px 12px;
+  border: 1px solid rgba(44, 24, 16, 0.28);
+  background: transparent;
+  color: #2c1810;
+  font-size: 11px;
+}
+
+.filter-tab.is-active,
+.filter-tab:hover,
+.filter-tab:focus-visible {
+  background: #2c1810;
+  color: #f6f0e4;
+  outline: none;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  padding: 18px 18px 16px;
+}
+
+.guide-card.is-hidden {
+  display: none;
+}
+
+.guide-meta {
+  margin: 0 0 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b4513;
+}
+
+.guide-map-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: #2c1810;
+}
+
+/* =====================================================================
+   ARTIST RESIDENCY
+   ===================================================================== */
+
+.residency-hero {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  padding: 0 24px;
+}
+
+.residency-hero img {
+  display: block;
+  width: 100%;
+  height: min(42vh, 380px);
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.residency-hero-copy {
+  position: absolute;
+  left: 44px;
+  bottom: 22px;
+  color: #f6f0e4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.residency-hero-copy h2 {
+  margin: 0;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(22px, 4vw, 36px);
+}
+
+.residency-hero-copy .legend-heading {
+  color: #f6f0e4;
+}
+
+.residency-lead {
+  max-width: 740px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.residency-spaces,
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.residency-spaces article,
+.showcase-card {
+  padding: 16px;
+  text-align: center;
+}
+
+.residency-spaces img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.residency-spaces article:last-child img {
+  object-fit: cover;
+}
+
+.placeholder-note {
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: #8b4513;
+  margin: 0 0 16px;
+}
+
+.showcase-card {
+  margin: 0;
+}
+
+.showcase-placeholder {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(44, 24, 16, 0.35);
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(44, 24, 16, 0.45);
+  margin-bottom: 12px;
+}
+
+.showcase-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.showcase-card strong {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.residency-form {
+  max-width: 560px;
+  margin: 0 auto 18px;
+  padding: 28px 24px;
+}
+
+.residency-form h3 {
+  text-align: center;
+}
+
+.residency-page-link,
+.residency-back {
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+.residency-page-link a,
+.residency-back a,
+.contact-intro a {
+  color: #2c1810;
+}
+
+.residency-standalone {
+  background: #f4efe4;
+}
+
+.residency-back {
+  padding: 18px 20px 0;
+}
+
+.contact-form input[type="url"] {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+/* =====================================================================
+   GALLERY FILTERS + LIGHTBOX CONTROLS
+   ===================================================================== */
+
+.gallery-img.is-filtered-out {
+  display: none;
+}
+
+.gallery-modal-close,
+.gallery-modal-nav {
+  position: fixed;
+  z-index: 1100;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.gallery-modal-close {
+  top: 16px;
+  right: 20px;
+  font-size: 28px;
+}
+
+.gallery-modal-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 42px;
+  padding: 0 16px;
+}
+
+.gallery-modal-prev { left: 8px; }
+.gallery-modal-next { right: 8px; }
+
+#imageModal {
+  background-color: rgba(10, 6, 3, 0.94);
+}
+
+@media (max-width: 900px) {
+  .property-map-layout,
+  .guide-grid,
+  .residency-spaces,
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-map-layout {
+    padding: 0 16px;
+  }
+
+  .map-hotspot {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .map-modal-legend {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .history-timeline {
+    padding-left: 22px;
+  }
+
+  .residency-hero-copy {
+    left: 36px;
+    right: 36px;
+  }
+
+  .property-map-canvas {
+    width: min(100%, calc(72vh * 1135 / 1280));
+    margin: 0 auto;
+  }
+
+  .property-map-canvas .property-map-img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: fill;
+  }
+
+  .map-modal-legend {
+    display: none;
   }
 }

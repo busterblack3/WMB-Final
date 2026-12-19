@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artist Residency · Woods Mill Bend</title>
+    <link rel="icon" href="../images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRPSZJ8FS7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-G7TKXRGNH8");
+    </script>
+  </head>
+  <body class="residency-standalone">
+    <p class="residency-back"><a href="main.html#residency">← Back to Woods Mill Bend</a></p>
+    <section id="residency" class="scroll-section residency-section">
+      <div class="residency-hero">
+        <img src="../images/residency.jpg" alt="Aerial view of the Rocky River winding through the Woods Mill Bend woods" />
+        <div class="residency-hero-copy">
+          <p class="legend-heading">Artist Residency</p>
+          <h2>Come work beside the river</h2>
+        </div>
+      </div>
+      <div class="paper-wrap">
+        <p class="residency-lead">
+          Woods Mill Bend is accepting applications for artist residencies. The program is open to artists of all disciplines.
+          In exchange for use of the facilities, artists are encouraged, but not required, to donate one piece of art created
+          fully or partially on site.
+        </p>
+
+        <div class="residency-spaces">
+          <article>
+            <img src="../images/property/farmhouse.png" alt="Ink drawing of the Farm House" />
+            <h3>Farm House workspace</h3>
+            <p>The oldest building on the land, used as a workspace and gathering place — a quiet room for making, reading, and spreading work out.</p>
+          </article>
+          <article>
+            <img src="../images/property/dancehall.png" alt="Ink drawing of the Dance Hall" />
+            <h3>Dance Hall</h3>
+            <p>A large open room overlooking the Rocky River. Useful for rehearsal, movement, projection, or a shared critique at the end of the day.</p>
+          </article>
+          <article>
+            <img src="../images/gallery/property/image007.webp" alt="Sunlight on the Rocky River through the trees" />
+            <h3>River &amp; grounds</h3>
+            <p>Paths, garden clearings, the bridge, and two river accesses. The grounds themselves are part of the studio.</p>
+          </article>
+        </div>
+
+        <div class="residency-showcase">
+          <h3>Past residents’ work</h3>
+          <p class="placeholder-note">Sample / placeholder entries — Buster can swap these for real resident work.</p>
+          <div class="showcase-grid">
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Painting</strong>
+                <span>A sample card for a painting made during a residency. Replace with the artist’s name, year, and image.</span>
+              </figcaption>
+            </figure>
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Writing</strong>
+                <span>A sample card for pages, scores, or notes drafted on site. Swap in a real excerpt and credit.</span>
+              </figcaption>
+            </figure>
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Music / sound</strong>
+                <span>A sample card for a recording or performance made at the bend. Replace with audio, stills, or a short note.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <form class="contact-form residency-form" name="residency-form" accept-charset="utf-8" action="https://formspree.io/f/myyqelpw" method="post">
+          <h3>Apply for a residency</h3>
+          <div class="form-group">
+            <label for="res-full-name">Name</label>
+            <input type="text" name="name" id="res-full-name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="res-email-address">Email</label>
+            <input type="email" name="_replyto" id="res-email-address" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="res-discipline">Discipline</label>
+            <input type="text" name="discipline" id="res-discipline" placeholder="Painting, writing, music, dance…" required />
+          </div>
+          <div class="form-group">
+            <label for="res-portfolio">Portfolio URL</label>
+            <input type="url" name="portfolio" id="res-portfolio" placeholder="https://" />
+          </div>
+          <div class="form-group">
+            <label for="res-dates">Preferred dates</label>
+            <input type="text" name="dates" id="res-dates" placeholder="Month, season, or specific dates" required />
+          </div>
+          <div class="form-group">
+            <label for="res-note">Short note</label>
+            <textarea rows="4" name="message" id="res-note" placeholder="Tell us about yourself, your work, and what you hope to do here." required></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Artist Residency Application" />
+          <button type="submit" class="contact-submit">Send application</button>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

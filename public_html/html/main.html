@@ -81,16 +81,323 @@
       <main>
         <header class="section-header">
           <img src="../images/wmb-logo.png" alt="Woods Mill Bend Logo" class="section-logo" />
+          <h2>The Property</h2>
+          <p class="section-kicker">A hand-drawn map of the bend. Choose a numbered spot or a name from the legend.</p>
         </header>
-        <div class="property-map-preview" onclick="openMapModal()" style="cursor:pointer;">
-          <img src="../images/map-bw.png" alt="Property Map" class="property-map-img" />
+
+        <div class="property-map-layout">
+          <div class="property-map-canvas" id="propertyMapCanvas">
+            <img src="../images/map-bw.png" alt="Hand-drawn map of Woods Mill Bend with ten numbered locations" class="property-map-img" />
+            <button type="button" class="map-hotspot" data-spot="1" style="left:53.39%; top:57.58%;" aria-label="Main House and Pool">1</button>
+            <button type="button" class="map-hotspot" data-spot="2" style="left:50.22%; top:37.73%;" aria-label="Log Cabin">2</button>
+            <button type="button" class="map-hotspot" data-spot="3" style="left:61.81%; top:52.81%;" aria-label="Sauna Haus">3</button>
+            <button type="button" class="map-hotspot" data-spot="4" style="left:71.15%; top:50.74%;" aria-label="Farm House">4</button>
+            <button type="button" class="map-hotspot" data-spot="5" style="left:74.98%; top:54.92%;" aria-label="Dance Hall">5</button>
+            <button type="button" class="map-hotspot" data-spot="6" style="left:85.99%; top:53.52%;" aria-label="Old Mill">6</button>
+            <button type="button" class="map-hotspot" data-spot="7" style="left:72.60%; top:62.97%;" aria-label="Secret Garden">7</button>
+            <button type="button" class="map-hotspot" data-spot="8" style="left:96.30%; top:62.07%;" aria-label="River Access 1">8</button>
+            <button type="button" class="map-hotspot" data-spot="9" style="left:29.78%; top:75.90%;" aria-label="River Access 2">9</button>
+            <button type="button" class="map-hotspot" data-spot="10" style="left:55.51%; top:63.32%;" aria-label="Bridge">10</button>
+          </div>
+
+          <aside class="property-map-side">
+            <article id="mapDetailCard" class="map-detail-card" hidden>
+              <button type="button" class="map-detail-close" id="mapDetailClose" aria-label="Close location details">✕</button>
+              <p class="map-detail-number" id="mapDetailNumber"></p>
+              <h3 id="mapDetailTitle"></h3>
+              <img id="mapDetailDrawing" class="map-detail-drawing" src="" alt="" />
+              <div class="map-detail-rule"></div>
+              <p class="map-detail-desc" id="mapDetailDesc"></p>
+              <div id="mapDetailPhotos" class="map-detail-photos"></div>
+            </article>
+
+            <div class="property-map-legend" role="list">
+              <p class="legend-heading">Woods Mill Bend</p>
+              <button type="button" class="legend-item" data-spot="1"><span>1</span> Main House &amp; Pool</button>
+              <button type="button" class="legend-item" data-spot="2"><span>2</span> Log Cabin</button>
+              <button type="button" class="legend-item" data-spot="3"><span>3</span> Sauna Haus</button>
+              <button type="button" class="legend-item" data-spot="4"><span>4</span> Farm House</button>
+              <button type="button" class="legend-item" data-spot="5"><span>5</span> Dance Hall</button>
+              <button type="button" class="legend-item" data-spot="6"><span>6</span> Old Mill</button>
+              <button type="button" class="legend-item" data-spot="7"><span>7</span> Secret Garden</button>
+              <button type="button" class="legend-item" data-spot="8"><span>8</span> River Access #1</button>
+              <button type="button" class="legend-item" data-spot="9"><span>9</span> River Access #2</button>
+              <button type="button" class="legend-item" data-spot="10"><span>10</span> Bridge</button>
+            </div>
+          </aside>
         </div>
-        <div style="text-align: center; margin-top: 20px;">
-          <img src="../images/map-interactive-btn.png" alt="Click to view interactive map"
-            onclick="openMapModal()" aria-label="View interactive map"
-            style="max-width: 380px; width: 90%; cursor: pointer; display: inline-block; mix-blend-mode: multiply;" />
+
+        <div class="property-map-actions">
+          <button type="button" class="ink-btn" id="expandMapBtn">View full map</button>
         </div>
       </main>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="scroll-section history-section">
+      <div class="paper-wrap">
+        <header class="section-header">
+          <h2>History of the Bend</h2>
+          <p class="section-kicker">Notes gathered from old maps, local memory, and the family record — offered with a grain of salt.</p>
+        </header>
+
+        <ol class="history-timeline">
+          <li class="history-item">
+            <div class="history-year">mid-1800s</div>
+            <div class="history-card">
+              <img src="../images/property/farmhouse.png" alt="Ink drawing of the Farm House" class="history-drawing" />
+              <h3>The Farm House</h3>
+              <p>The oldest structure on the property is the Farm House, built in the mid-1800s. It remains the quiet center of the grounds, later used as a workspace and gathering place.</p>
+              <img src="../images/gallery/farm-house/image3.webp" alt="The Farm House with its metal roof and front porch" class="history-photo" loading="lazy" />
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">1870</div>
+            <div class="history-card">
+              <img src="../images/map-bw.png" alt="Hand-drawn map showing the mill race, river, and old mill site" class="history-photo history-map" loading="lazy" />
+              <h3>Dixon’s Mill</h3>
+              <p>The property is identified on Captain Ramsey’s map from 1870 as Dixon’s Mill. The land’s working past still sits in the paths, the river, and the mill remnants downstream.</p>
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">mill years</div>
+            <div class="history-card">
+              <h3>Mill race &amp; wagon crossing</h3>
+              <p>Across the bridge behind the Main House and to the right is a wagon crossing over the Rocky River. The large ditch on the south side of the property is a mill race that once fed the mill on the east side of the land.</p>
+              <img src="../images/gallery/property/image041.webp" alt="Mossy rocks and rapids on the Rocky River" class="history-photo" loading="lazy" />
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">1940s</div>
+            <div class="history-card">
+              <h3>A stone near the Farm House</h3>
+              <p>There is a gravestone near the Farm House for Nora Mae Dorsett, who is reported to have lived in the area during the 1940s.</p>
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">c. 1976</div>
+            <div class="history-card">
+              <img src="../images/gallery/property/image5.webp" alt="Open pasture on the Woods Mill Bend grounds" class="history-photo" loading="lazy" />
+              <h3>Recompense Retreat</h3>
+              <p>Around 1976, William McCabe Coolidge renovated and rebuilt the abandoned Farm House and brought two tobacco barns to the property. After losing his daughter to cystic fibrosis at the age of six, he created Recompense Retreat Center for parents who had lost children. He also cleared the front field and created a community farm.</p>
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">1980s</div>
+            <div class="history-card">
+              <div class="history-drawings">
+                <img src="../images/property/mainhouse.png" alt="Ink drawing of the Main House" class="history-drawing" />
+                <img src="../images/property/dancehall.png" alt="Ink drawing of the Dance Hall" class="history-drawing" />
+              </div>
+              <h3>Main House &amp; Dance Hall</h3>
+              <p>The property was later used by a group of people from Raleigh, who continued to operate the retreat for various purposes. This group built the Main House and the Dance Hall in the 1980s.</p>
+              <img src="../images/gallery/dance-hall/image047.webp" alt="Sunlit interior of the Dance Hall" class="history-photo" loading="lazy" />
+            </div>
+          </li>
+          <li class="history-item">
+            <div class="history-year">2017</div>
+            <div class="history-card">
+              <img src="../images/gallery/main-house/Outside/image053.webp" alt="The Main House among autumn trees" class="history-photo" loading="lazy" />
+              <h3>A family purchase</h3>
+              <p>We purchased the property in 2017 and have been renovating various aspects of it since then — keeping the old buildings in use, and leaving room for the river, the woods, and whoever comes to work or rest here.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LOCAL GUIDE -->
+    <section id="guide" class="scroll-section guide-section">
+      <div class="paper-wrap">
+        <header class="section-header">
+          <h2>Buster &amp; Caroline’s Picks</h2>
+          <p class="section-kicker">A short local guide to Pittsboro, the rivers, and the errands worth making. Drive times are approximate from Woods Mill Bend, near Siler City and Pittsboro.</p>
+        </header>
+
+        <div class="guide-filters" role="tablist" aria-label="Local guide categories">
+          <button type="button" class="filter-tab is-active" data-guide-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-guide-filter="town" role="tab" aria-selected="false">Town</button>
+          <button type="button" class="filter-tab" data-guide-filter="eat" role="tab" aria-selected="false">Eat &amp; Drink</button>
+          <button type="button" class="filter-tab" data-guide-filter="outdoors" role="tab" aria-selected="false">Outdoors</button>
+          <button type="button" class="filter-tab" data-guide-filter="groceries" role="tab" aria-selected="false">Groceries</button>
+        </div>
+
+        <div class="guide-grid" id="guideGrid">
+          <article class="guide-card" data-guide-cat="town">
+            <p class="guide-meta">Town · about 12 min east</p>
+            <h3>Pittsboro</h3>
+            <p>Our preferred town for shopping, food, and wandering. The county seat was established in 1785; historic downtown still holds 19th-century buildings, including the 1881 Chatham County Courthouse, plus galleries and studios.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pittsboro+NC+downtown" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Restaurant · about 20 min</p>
+            <h3>The Fearrington House Restaurant</h3>
+            <p>In Fearrington Village, a farm-to-table dining room known for an intimate setting and a multi-course prix-fixe menu that changes with the season.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Fearrington+House+Restaurant+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Cafe · about 12 min</p>
+            <h3>The Root Cellar Cafe</h3>
+            <p>A casual Pittsboro spot for locally sourced sandwiches, soups, salads, and small plates, with vegetarian and gluten-free options plus wine and beer.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Root+Cellar+Cafe+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Coffee · about 12 min</p>
+            <h3>The Blue Dot Coffee Co.</h3>
+            <p>Coffee, tea, and baked goods, with a short list of sandwiches and salads. A good stop for breakfast or a midday pick-me-up.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Blue+Dot+Coffee+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Restaurant · about 12 min</p>
+            <h3>The Painted Plate</h3>
+            <p>Soups, sandwiches, and entrees built on fresh, locally sourced ingredients, with vegetarian and gluten-free options and a rotating list of local beers and wines.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Painted+Plate+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Seafood · about 12 min</p>
+            <h3>Postal Fish</h3>
+            <p>A casual seafood spot with fish, shellfish, sushi, sandwiches, and salads.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Postal+Fish+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="eat">
+            <p class="guide-meta">Diner · about 12 min</p>
+            <h3>The Soda Shop</h3>
+            <p>A retro counter for burgers, fries, milkshakes, floats, and classic sodas.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Soda+Shop+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="outdoors">
+            <p class="guide-meta">Lake · about 30–35 min</p>
+            <h3>Jordan Lake</h3>
+            <p>About 15 miles east of Pittsboro, Jordan Lake covers some 14,000 acres with more than 270 miles of shoreline. Boating, fishing, swimming, and camping are the usual draws, with campgrounds, picnic areas, and trails at Jordan Lake State Recreation Area.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jordan+Lake+State+Recreation+Area" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="outdoors">
+            <p class="guide-meta">River · about 20 min</p>
+            <h3>Haw River</h3>
+            <p>A Cape Fear tributary known for fishing, kayaking, canoeing, and birdwatching. Haw River State Park, minutes from Pittsboro, has trails, picnic areas, and boat rentals. The Haw River Trail runs about 14 miles from Bynum Dam to Jordan Lake Dam.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Haw+River+State+Park+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="groceries">
+            <p class="guide-meta">Market · about 12–15 min</p>
+            <h3>Chatham Marketplace</h3>
+            <p>Our favorite grocery stop: a market and deli with local produce, meats, cheeses, prepared foods, sandwiches, and baked goods.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chatham+Marketplace+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="groceries">
+            <p class="guide-meta">Grocery · about 15 min</p>
+            <h3>Lowe’s Foods</h3>
+            <p>Just north of Pittsboro on 15/501, a straightforward full grocery if you need a larger weekly shop.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lowes+Foods+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="groceries">
+            <p class="guide-meta">Grocery · about 12 min</p>
+            <h3>Food Lion</h3>
+            <p>A convenient grocery in Pittsboro for staples on the way back to the property.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Food+Lion+Pittsboro+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <article class="guide-card" data-guide-cat="groceries">
+            <p class="guide-meta">Grocery · about 15 min</p>
+            <h3>Walmart Supercenter, Siler City</h3>
+            <p>Technically the closest grocery store to Woods Mill Bend, useful when you need supplies without driving into Pittsboro.</p>
+            <a class="guide-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Walmart+Supercenter+Siler+City+NC" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIST RESIDENCY -->
+    <section id="residency" class="scroll-section residency-section">
+      <div class="residency-hero">
+        <img src="../images/residency.jpg" alt="Aerial view of the Rocky River winding through the Woods Mill Bend woods" />
+        <div class="residency-hero-copy">
+          <p class="legend-heading">Artist Residency</p>
+          <h2>Come work beside the river</h2>
+        </div>
+      </div>
+      <div class="paper-wrap">
+        <p class="residency-lead">
+          Woods Mill Bend is accepting applications for artist residencies. The program is open to artists of all disciplines.
+          In exchange for use of the facilities, artists are encouraged, but not required, to donate one piece of art created
+          fully or partially on site.
+        </p>
+
+        <div class="residency-spaces">
+          <article>
+            <img src="../images/property/farmhouse.png" alt="Ink drawing of the Farm House" />
+            <h3>Farm House workspace</h3>
+            <p>The oldest building on the land, used as a workspace and gathering place — a quiet room for making, reading, and spreading work out.</p>
+          </article>
+          <article>
+            <img src="../images/property/dancehall.png" alt="Ink drawing of the Dance Hall" />
+            <h3>Dance Hall</h3>
+            <p>A large open room overlooking the Rocky River. Useful for rehearsal, movement, projection, or a shared critique at the end of the day.</p>
+          </article>
+          <article>
+            <img src="../images/gallery/property/image007.webp" alt="Sunlight on the Rocky River through the trees" />
+            <h3>River &amp; grounds</h3>
+            <p>Paths, garden clearings, the bridge, and two river accesses. The grounds themselves are part of the studio.</p>
+          </article>
+        </div>
+
+        <div class="residency-showcase">
+          <h3>Past residents’ work</h3>
+          <p class="placeholder-note">Sample / placeholder entries — Buster can swap these for real resident work.</p>
+          <div class="showcase-grid">
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Painting</strong>
+                <span>A sample card for a painting made during a residency. Replace with the artist’s name, year, and image.</span>
+              </figcaption>
+            </figure>
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Writing</strong>
+                <span>A sample card for pages, scores, or notes drafted on site. Swap in a real excerpt and credit.</span>
+              </figcaption>
+            </figure>
+            <figure class="showcase-card is-placeholder">
+              <div class="showcase-placeholder">Sample work</div>
+              <figcaption>
+                <strong>Placeholder · Music / sound</strong>
+                <span>A sample card for a recording or performance made at the bend. Replace with audio, stills, or a short note.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <form class="contact-form residency-form" name="residency-form" accept-charset="utf-8" action="https://formspree.io/f/myyqelpw" method="post">
+          <h3>Apply for a residency</h3>
+          <div class="form-group">
+            <label for="res-full-name">Name</label>
+            <input type="text" name="name" id="res-full-name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="res-email-address">Email</label>
+            <input type="email" name="_replyto" id="res-email-address" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="res-discipline">Discipline</label>
+            <input type="text" name="discipline" id="res-discipline" placeholder="Painting, writing, music, dance…" required />
+          </div>
+          <div class="form-group">
+            <label for="res-portfolio">Portfolio URL</label>
+            <input type="url" name="portfolio" id="res-portfolio" placeholder="https://" />
+          </div>
+          <div class="form-group">
+            <label for="res-dates">Preferred dates</label>
+            <input type="text" name="dates" id="res-dates" placeholder="Month, season, or specific dates" required />
+          </div>
+          <div class="form-group">
+            <label for="res-note">Short note</label>
+            <textarea rows="4" name="message" id="res-note" placeholder="Tell us about yourself, your work, and what you hope to do here." required></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Artist Residency Application" />
+          <button type="submit" class="contact-submit">Send application</button>
+        </form>
+        <p class="residency-page-link"><a href="residency.html">Open the Artist Residency page</a></p>
+      </div>
     </section>
 
     <!-- USER MANUAL -->
@@ -117,69 +424,78 @@
     <section id="photos" class="scroll-section photos-section">
       <div class="photos-container">
         <header class="section-header"><h2>Photographs</h2></header>
+        <div class="guide-filters gallery-filters" role="tablist" aria-label="Photograph filters">
+          <button type="button" class="filter-tab is-active" data-gallery-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-gallery-filter="property" role="tab" aria-selected="false">Property</button>
+          <button type="button" class="filter-tab" data-gallery-filter="main-house" role="tab" aria-selected="false">Main House</button>
+          <button type="button" class="filter-tab" data-gallery-filter="log-cabin" role="tab" aria-selected="false">Log Cabin</button>
+          <button type="button" class="filter-tab" data-gallery-filter="sauna-house" role="tab" aria-selected="false">Sauna Haus</button>
+          <button type="button" class="filter-tab" data-gallery-filter="farm-house" role="tab" aria-selected="false">Farm House</button>
+          <button type="button" class="filter-tab" data-gallery-filter="dance-hall" role="tab" aria-selected="false">Dance Hall</button>
+        </div>
         <div class="masonry-gallery" id="photoGallery">
-          <img src="../images/gallery/property/image001.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image003.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image005.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image006.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image007.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image008.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image012.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image013.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image018.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image024.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image031.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image032.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image033.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image035.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image036.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image037.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image041.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image043.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image049.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image054.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image055.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image5.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/property/image7.png" alt="Woods Mill Bend - Property" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image1.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image2.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image16.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image17.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image18.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image19.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image20.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image21.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image23.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image24.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image26.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image27.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Inside/image28.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image10.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image11.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image12.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image14.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image014.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image017.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image021.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image023.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image039.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/main-house/Outside/image053.png" alt="Woods Mill Bend - Main House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/1cc58b6f-9354-48f0-8317-bba780554626.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/22da080c-fe47-4259-a45f-7d9e0cd77526.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/568666d6-75b3-4576-ae14-17615b301f5a.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/96ce8db1-0155-4749-98b1-d25f72b13499.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/image088.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/log-cabin/IMG_4083.png" alt="Woods Mill Bend - Log Cabin" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/sauna-house/image086.png" alt="Woods Mill Bend - Sauna House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/sauna-house/image087.png" alt="Woods Mill Bend - Sauna House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/sauna-house/image089.png" alt="Woods Mill Bend - Sauna House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/sauna-house/image090.png" alt="Woods Mill Bend - Sauna House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/farm-house/image3.png" alt="Woods Mill Bend - Farm House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/farm-house/image4.png" alt="Woods Mill Bend - Farm House" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/dance-hall/image047.png" alt="Woods Mill Bend - Dance Hall" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/dance-hall/image048.png" alt="Woods Mill Bend - Dance Hall" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/dance-hall/image051.png" alt="Woods Mill Bend - Dance Hall" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
-          <img src="../images/gallery/dance-hall/image084.png" alt="Woods Mill Bend - Dance Hall" class="gallery-img" loading="lazy" onclick="openImageModal(this)" />
+          <img src="../images/gallery/property/image001.webp" alt="Picnic table on the lawn with the Main House and Log Cabin among the trees" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image003.webp" alt="A small dog in a cone sitting on river rocks beside the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image005.webp" alt="A child fishing from the rocky bank at a river access on the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image006.webp" alt="Outdoor cooking around a fire table in the yard, with the Farm House beyond" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image007.webp" alt="Sunlight through trees over a quiet stretch of the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image008.webp" alt="A candlelit outdoor dinner table at night in front of the Main House" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image012.webp" alt="Guests wading and playing among rocks in the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image013.webp" alt="Children exploring the shallow rocky river under a green summer canopy" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image018.webp" alt="Misty morning lawn with Adirondack chairs and the Main House in the trees" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image024.webp" alt="Fog over the front field with autumn trees along the edge" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image031.webp" alt="A long outdoor supper table set on the lawn in front of the Farm House" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image032.webp" alt="Evening bonfire gathering on the lawn in front of the Main House" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image033.webp" alt="Night gathering around a fire pit with string lights and the Main House beyond" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image035.webp" alt="Rocky riverbank and autumn trees along the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image036.webp" alt="Wooded path with a hanging lantern leading toward the Secret Garden" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image037.webp" alt="Sunlit lawn and leaning trees beside a cabin on the grounds" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image041.webp" alt="Mist rising over mossy rocks and rapids on the Rocky River" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image043.webp" alt="A small table and chairs in a mossy woodland clearing in the Secret Garden" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image049.webp" alt="Long tree shadows across the lawn toward a small outbuilding" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image054.webp" alt="A rope swing between two trees, with a barn-like building in the field beyond" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image055.webp" alt="The Farm House across a green lawn, framed by trees and purple flowers" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image5.webp" alt="Open green pasture bordered by woods on the Woods Mill Bend grounds" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/property/image7.webp" alt="A rustic wooden cabin on a grassy rise among tall pines" class="gallery-img" data-category="property" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image1.webp" alt="Straw hats hanging on a wooden peg rail inside the Main House" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image2.webp" alt="Twin beds with iron frames in a wood-paneled Main House bedroom" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image16.webp" alt="Main House living room with wood stove, sofa, and open kitchen beyond" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image17.webp" alt="Brick archway looking from the living area into the Main House kitchen" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image18.webp" alt="Sitting area with wicker chairs, wood stove, and skylight in the Main House" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image19.webp" alt="Main House bedroom with a white quilted bed and wood-paneled walls" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image20.webp" alt="Main House bedroom with dresser, round mirror, and wood paneling" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image21.webp" alt="Main House bedroom with a spindle bed and patterned quilt" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image23.webp" alt="Main House bedroom with iron bed, yellow throw, and writing desk" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image24.webp" alt="Main House bedroom with a four-poster bed and wood walls" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image26.webp" alt="Main House bathroom with pedestal sink, round mirror, and wood walls" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image27.webp" alt="Main House bathroom and laundry with stacked washer and dryer" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Inside/image28.webp" alt="Main House bathroom vanity looking through to a bedroom" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image10.webp" alt="Main House glowing at dusk through a frame of tall trees" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image11.webp" alt="Side of the Main House and gravel drive on a foggy day" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image12.webp" alt="Main House at night with warm windows and string lights on the porch" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image14.webp" alt="Hammock in the foreground with the Main House and deck beyond" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image014.webp" alt="Swimming pool with painted deck art beside the Main House lawn" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image017.webp" alt="Pool floats on the water with the lawn and trees beyond" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image021.webp" alt="Night view of the Main House deck with string lights and outdoor seating" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image023.webp" alt="Main House exterior at blue hour with lit windows and porch steps" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image039.webp" alt="Main House and fire-pit seating area with string lights at dusk" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/main-house/Outside/image053.webp" alt="Main House and vintage truck among autumn trees" class="gallery-img" data-category="main-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/1cc58b6f-9354-48f0-8317-bba780554626.webp" alt="Log Cabin sleeping loft with two beds under a sloped wood ceiling" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/22da080c-fe47-4259-a45f-7d9e0cd77526.webp" alt="Log Cabin kitchen with wood cabinets, island, and stainless refrigerator" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/568666d6-75b3-4576-ae14-17615b301f5a.webp" alt="Log Cabin living room with wood stove, sofa, and dining table" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/96ce8db1-0155-4749-98b1-d25f72b13499.webp" alt="Log Cabin bathroom with wood walls, toilet, and pedestal sink" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/image088.webp" alt="Log Cabin living area with sofa, wood stove, and open kitchen" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/log-cabin/IMG_4083.webp" alt="Exterior of the Log Cabin with porch and stacked firewood in the woods" class="gallery-img" data-category="log-cabin" loading="lazy" decoding="async" />
+          <img src="../images/gallery/sauna-house/image086.webp" alt="Sauna Haus exterior with porch, steps, and metal tubs among the trees" class="gallery-img" data-category="sauna-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/sauna-house/image087.webp" alt="Sauna Haus porch with two cold-plunge tubs and a wooded backdrop" class="gallery-img" data-category="sauna-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/sauna-house/image089.webp" alt="Sauna Haus changing area with wood door, round window, and green floor" class="gallery-img" data-category="sauna-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/sauna-house/image090.webp" alt="Interior of the Sauna Haus with wood benches and a window to the trees" class="gallery-img" data-category="sauna-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/farm-house/image3.webp" alt="Farm House exterior with metal roof, porch, and red flowers in the lawn" class="gallery-img" data-category="farm-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/farm-house/image4.webp" alt="Farm House and outbuilding across a wide green lawn" class="gallery-img" data-category="farm-house" loading="lazy" decoding="async" />
+          <img src="../images/gallery/dance-hall/image047.webp" alt="Dance Hall interior with vaulted wood ceiling, sunlight, and sliding doors" class="gallery-img" data-category="dance-hall" loading="lazy" decoding="async" />
+          <img src="../images/gallery/dance-hall/image048.webp" alt="Dance Hall interior looking toward the glass doors and open floor" class="gallery-img" data-category="dance-hall" loading="lazy" decoding="async" />
+          <img src="../images/gallery/dance-hall/image051.webp" alt="Wooded path and deck leading toward the Dance Hall" class="gallery-img" data-category="dance-hall" loading="lazy" decoding="async" />
+          <img src="../images/gallery/dance-hall/image084.webp" alt="Dance Hall exterior among trees with a small porch and grassy clearing" class="gallery-img" data-category="dance-hall" loading="lazy" decoding="async" />
         </div>
         <button id="loadMorePhotos" class="load-more-btn">View More Photos</button>
         <button id="showLessPhotos" class="load-more-btn hidden">Show Less</button>
@@ -203,9 +519,8 @@
               The program is open to artists of all disciplines. In exchange for the use
               of the facilities, artists will be encouraged, but not required, to donate
               one piece of art created (fully or partially) on-site to Woods Mill Bend.
-              If you're interested in applying in the WMB Residency, please use the form
-              below to tell us a little bit about yourself, your work, and what you hope
-              to accomplish during your WMB Artist Residency.
+              For the full residency page and application, visit
+              <a href="#residency">Artist Residency</a>.
             </p>
           </div>
           <form class="contact-form" name="contact-form" accept-charset="utf-8" action="https://formspree.io/f/myyqelpw" method="post">
@@ -238,10 +553,9 @@
     <!-- MAP MODAL -->
     <div id="mapModal" class="modal" onclick="if(event.target===this)closeMapModal()">
       <div class="map-modal-leaflet">
-        <span class="map-modal-close" onclick="closeMapModal()" aria-label="Close map">&times;</span>
+        <span class="map-modal-close" onclick="closeMapModal()" aria-label="Close map" role="button" tabindex="0">&times;</span>
         <div id="leafletMap"></div>
 
-        <!-- Info panel: number → name → drawing → divider → desc → divider → photos -->
         <div id="mapInfoPanel" class="map-info-panel">
           <button class="map-info-close" onclick="closeInfoPanel()" aria-label="Close">✕</button>
           <div class="map-info-number" id="mapInfoNumber"></div>
@@ -269,9 +583,12 @@
 
     <!-- Image Modal (gallery) -->
     <div id="imageModal" class="modal">
+      <button type="button" class="gallery-modal-close" id="galleryModalClose" aria-label="Close photograph">✕</button>
+      <button type="button" class="gallery-modal-nav gallery-modal-prev" id="galleryModalPrev" aria-label="Previous photograph">‹</button>
       <div class="image-modal-content">
         <img id="modalImage" alt="Selected Gallery Image" style="width: auto;" />
       </div>
+      <button type="button" class="gallery-modal-nav gallery-modal-next" id="galleryModalNext" aria-label="Next photograph">›</button>
     </div>
 
     <!-- Manual Password Modal -->
