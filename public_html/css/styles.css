@@ -1522,10 +1522,8 @@ section.contact-page {
 
 .property-map-legend,
 .map-detail-card,
-.history-card,
 .guide-card,
-.residency-form,
-.showcase-card {
+.residency-form {
   background:
     radial-gradient(rgba(90, 70, 40, 0.045) 0.6px, transparent 0.7px),
     #f7f1e6;
@@ -1609,10 +1607,8 @@ section.contact-page {
 }
 
 .map-detail-card h3,
-.history-card h3,
 .guide-card h3,
 .residency-spaces h3,
-.residency-showcase h3,
 .residency-form h3 {
   margin: 4px 0 10px;
   font-family: "Courier New", Courier, monospace;
@@ -1638,11 +1634,9 @@ section.contact-page {
 }
 
 .map-detail-desc,
-.history-card p,
 .guide-card p,
 .residency-lead,
-.residency-spaces p,
-.showcase-card span {
+.residency-spaces p {
   font-family: "Courier New", Courier, monospace;
   font-size: 13px;
   line-height: 1.75;
@@ -1703,75 +1697,79 @@ section.contact-page {
   background-size: 8px 8px, auto;
 }
 
+.history-section .paper-wrap {
+  max-width: 1180px;
+}
+
 .history-timeline {
   list-style: none;
-  margin: 10px 0 0;
-  padding: 0 0 0 28px;
-  border-left: 1px solid rgba(44, 24, 16, 0.22);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+  margin: 42px 0 8px;
+  padding: 0;
+}
+
+.history-timeline::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 34px;
+  height: 1px;
+  background: rgba(44, 24, 16, 0.28);
 }
 
 .history-item {
   position: relative;
-  margin: 0 0 28px;
-}
-
-.history-item::before {
-  content: "";
-  position: absolute;
-  left: -34px;
-  top: 8px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #f4efe4;
-  border: 1px solid #2c1810;
+  margin: 0;
+  padding: 0 8px;
+  text-align: center;
 }
 
 .history-year {
+  margin: 0;
+  min-height: 18px;
   font-family: "Courier New", Courier, monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8b4513;
-  margin-bottom: 8px;
 }
 
-.history-card {
-  padding: 20px 20px 18px;
-}
-
-.history-drawing {
+.history-node {
   display: block;
-  width: min(280px, 80%);
-  margin: 0 auto 12px;
+  width: 11px;
+  height: 11px;
+  margin: 10px auto 14px;
+  border-radius: 50%;
+  background: #f4efe4;
+  border: 1px solid #2c1810;
+  position: relative;
+  z-index: 1;
 }
 
-.history-drawings {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+.history-item h3 {
+  margin: 0 0 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2c1810;
 }
 
-.history-drawings .history-drawing {
-  width: min(220px, 42%);
+@media (min-width: 901px) {
+  .history-item h3 {
+    min-height: 2.4em;
+  }
+}
+
+.history-item p:last-child {
   margin: 0;
-}
-
-.history-photo {
-  display: block;
-  width: 100%;
-  max-height: 280px;
-  object-fit: cover;
-  margin-top: 14px;
-}
-
-.history-map {
-  object-fit: contain;
-  background: transparent;
-  max-height: 320px;
-  mix-blend-mode: multiply;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4a3728;
 }
 
 /* =====================================================================
@@ -1878,16 +1876,14 @@ section.contact-page {
   text-align: center;
 }
 
-.residency-spaces,
-.showcase-grid {
+.residency-spaces {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 36px;
 }
 
-.residency-spaces article,
-.showcase-card {
+.residency-spaces article {
   padding: 16px;
   text-align: center;
 }
@@ -1902,45 +1898,6 @@ section.contact-page {
 
 .residency-spaces article:last-child img {
   object-fit: cover;
-}
-
-.placeholder-note {
-  text-align: center;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 12px;
-  color: #8b4513;
-  margin: 0 0 16px;
-}
-
-.showcase-card {
-  margin: 0;
-}
-
-.showcase-placeholder {
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed rgba(44, 24, 16, 0.35);
-  font-family: "Courier New", Courier, monospace;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(44, 24, 16, 0.45);
-  margin-bottom: 12px;
-}
-
-.showcase-card figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-}
-
-.showcase-card strong {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .residency-form {
@@ -2027,9 +1984,39 @@ section.contact-page {
 @media (max-width: 900px) {
   .property-map-layout,
   .guide-grid,
-  .residency-spaces,
-  .showcase-grid {
+  .residency-spaces {
     grid-template-columns: 1fr;
+  }
+
+  .history-timeline {
+    display: block;
+    margin-top: 28px;
+    padding-left: 22px;
+  }
+
+  .history-timeline::before {
+    left: 5px;
+    right: auto;
+    top: 6px;
+    bottom: 8px;
+    width: 1px;
+    height: auto;
+  }
+
+  .history-item {
+    text-align: left;
+    padding: 0 0 26px 18px;
+  }
+
+  .history-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .history-node {
+    position: absolute;
+    left: -22px;
+    top: 4px;
+    margin: 0;
   }
 
   .property-map-layout {
@@ -2052,10 +2039,6 @@ section.contact-page {
 }
 
 @media (max-width: 640px) {
-  .history-timeline {
-    padding-left: 22px;
-  }
-
   .residency-hero-copy {
     left: 36px;
     right: 36px;
